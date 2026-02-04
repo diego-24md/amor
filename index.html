@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te Amo ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #2a0010, #000);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .mensaje {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+    }
+
+    .amor {
+      font-size: 3em;
+      color: #ff4d6d;
+      font-weight: bold;
+      animation: latido 1.2s infinite;
+      text-shadow: 0 0 20px rgba(255,0,80,0.7);
+    }
+
+    .nombre {
+      margin-top: 20px;
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #ff1744;
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px rgba(255,30,80,0.9);
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.15); }
+      60% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .corazon {
+      position: absolute;
+      color: #ff2d55;
+      animation: flotar 7s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mensaje">
+    <div class="amor">TE AMO MUCHO</div>
+    <div class="nombre" id="nombre"></div>
+  </div>
+
+  <script>
+    const texto = "ESMERALDA ANHALI ❤️";
+    const contenedor = document.getElementById("nombre");
+    let i = 0;
+
+    function escribir() {
+      if (i < texto.length) {
+        contenedor.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 120);
+      }
+    }
+
+    escribir();
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "❤️";
+
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = (Math.random() * 20 + 15) + "px";
+      corazon.style.animationDuration = (Math.random() * 4 + 5) + "s";
+
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 7000);
+    }
+
+    setInterval(crearCorazon, 350);
+  </script>
+
+</body>
+</html>
